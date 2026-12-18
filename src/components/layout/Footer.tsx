@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { MapPin, Phone, ArrowUpRight } from "lucide-react";
 
@@ -30,10 +29,13 @@ export default function Footer() {
 
           <div className="footer-column">
             <h3>Contacto</h3>
-            <p><MapPin size={16} /> Rosario, Santa Fe</p>
-            <Link href="/contacto">
-              <Phone size={16} /> Consultar
-            </Link>
+            <p><MapPin size={16} /> San Lorenzo 1035, Rosario</p>
+            <a href="tel:+543416214039">
+              <Phone size={16} /> 341 621 4039
+            </a>
+            <a href="https://wa.me/5493416214039" target="_blank" rel="noreferrer">
+              WhatsApp
+            </a>
           </div>
         </div>
 
