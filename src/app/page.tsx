@@ -1,428 +1,80 @@
-
 import Link from "next/link";
 import {
-  ArrowRight,
-  ArrowUpRight,
-  Building2,
-  House,
-  MapPin,
-  KeyRound,
-  Handshake,
-  ClipboardCheck,
-  Search,
-  BedDouble,
-  Bath,
-  Ruler,
+  ArrowRight, ArrowUpRight, Building2, House, MapPin, Trees,
+  Handshake, ClipboardCheck, ChartNoAxesCombined, ShieldCheck,
 } from "lucide-react";
-
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import PropertyCard from "@/components/properties/PropertyCard";
+import PropertySearch from "@/components/properties/PropertySearch";
 import { properties } from "@/data/properties";
 
 const categories = [
-  {
-    title: "Casas",
-    description: "Encontrá tu próximo hogar.",
-    icon: House,
-  },
-  {
-    title: "Departamentos",
-    description: "Espacios para vivir o invertir.",
-    icon: Building2,
-  },
-  {
-    title: "Terrenos",
-    description: "El lugar para tu próximo proyecto.",
-    icon: MapPin,
-  },
-  {
-    title: "Locales y oficinas",
-    description: "Oportunidades comerciales.",
-    icon: KeyRound,
-  },
+  { title: "Casas", detail: "Espacios para vivir a tu manera.", icon: House, type: "Casa" },
+  { title: "Departamentos", detail: "Tu próximo lugar en la ciudad.", icon: Building2, type: "Departamento" },
+  { title: "Terrenos", detail: "El punto de partida de un proyecto.", icon: Trees, type: "Terreno" },
+  { title: "Locales y oficinas", detail: "Oportunidades para crecer.", icon: ChartNoAxesCombined, type: "Local" },
 ];
 
 const services = [
-  {
-    title: "Compra y venta",
-    description:
-      "Te acompañamos durante todo el proceso para que puedas tomar decisiones con seguridad.",
-    icon: Handshake,
-  },
-  {
-    title: "Tasaciones",
-    description:
-      "Valoraciones inmobiliarias con criterio profesional y conocimiento del mercado.",
-    icon: ClipboardCheck,
-  },
-  {
-    title: "Asesoramiento",
-    description:
-      "Atención personalizada para encontrar oportunidades acordes a tus objetivos.",
-    icon: KeyRound,
-  },
+  { title: "Compra y venta", description: "Te acompañamos en cada etapa de la operación, con asesoramiento claro y atención personalizada.", icon: Handshake },
+  { title: "Tasaciones", description: "Conocé el valor de tu propiedad con una mirada profesional del mercado.", icon: ClipboardCheck },
+  { title: "Inversiones y desarrollos", description: "Analizamos oportunidades para ayudarte a tomar decisiones patrimoniales.", icon: ChartNoAxesCombined },
 ];
 
-function formatPrice(price: number | null, currency: "USD" | "ARS") {
-  if (price === null) return "Consultar precio";
-
-  return `${currency} ${new Intl.NumberFormat("es-AR").format(price)}`;
-}
-
 export default function Home() {
-  const featuredProperties = properties
-    .filter((property) => property.featured)
-    .slice(0, 6);
+  const featured = properties.filter((property) => property.featured && property.status !== "vendida").slice(0, 6);
 
-  return (
-    <>
-      <Navbar />
-
-      <main>
-        {/* HERO */}
-        <section className="hero">
-          <div className="hero-background" />
-
-          <div className="container hero-content">
-            <span className="hero-eyebrow">
-              INMOBILIARIA · ROSARIO Y ALREDEDORES
-            </span>
-
-            <h1>
-              Encontrá el lugar
-              <br />
-              que estás buscando.
-            </h1>
-
-            <p>
-              Te acompañamos en cada paso para encontrar tu próximo hogar
-              o una nueva oportunidad de inversión.
-            </p>
-
-            <Link href="/propiedades" className="hero-button">
-              Explorar propiedades
-              <ArrowRight size={18} />
-            </Link>
+  return <>
+    <Navbar />
+    <main>
+      <section className="hero-home">
+        <div className="hero-photo-placeholder" aria-label="Espacio reservado para fotografía principal">
+          <div className="hero-photo-grain" />
+          <div className="hero-photo-caption"><span>ROSARIO · SANTA FE</span><span>ESPACIO PARA FOTOGRAFÍA PRINCIPAL</span></div>
+        </div>
+        <div className="container hero-copy">
+          <span className="eyebrow"><i /> INMOBILIARIA · ROSARIO Y REGIÓN</span>
+          <h1>Tu próximo paso.<br /><em>Un buen lugar para empezar.</em></h1>
+          <p>Incrementando su patrimonio. Te acompañamos a encontrar, vender o invertir con confianza.</p>
+          <div className="hero-actions">
+            <Link className="button button-light" href="/propiedades">Explorar propiedades <ArrowRight size={17}/></Link>
+            <Link className="button button-outline-light" href="/contacto?motivo=tasacion">Quiero ofrecer mi propiedad</Link>
           </div>
+        </div>
+        <div className="hero-index"><span>01</span><span className="hero-index-line"/><span>RUIZ BIENES RAÍCES</span></div>
+      </section>
 
-          <div className="hero-bottom">
-            <div className="container">
-              <span>Experiencia · Confianza · Compromiso</span>
-              <span>ROSARIO, SANTA FE</span>
-            </div>
-          </div>
-        </section>
+      <section className="search-wrap container" aria-label="Buscador de propiedades">
+        <div className="search-intro"><span className="eyebrow">ENCONTRÁ TU LUGAR</span><h2>¿Qué estás buscando?</h2></div>
+        <PropertySearch />
+      </section>
 
-        {/* PROPERTY SEARCH */}
-        <section className="search-section">
-          <div className="container">
-            <form className="search-panel" action="/propiedades">
-              <div className="search-heading">
-                <span className="section-label">BUSCADOR INMOBILIARIO</span>
-                <h2>¿Qué estás buscando?</h2>
-              </div>
+      <section className="section container">
+        <div className="section-heading">
+          <div><span className="eyebrow">OPORTUNIDADES SELECCIONADAS</span><h2>Propiedades destacadas<span className="heading-period">.</span></h2><p>Una selección para dar el próximo paso.</p></div>
+          <Link className="arrow-link" href="/propiedades">Ver todas las propiedades <ArrowUpRight size={18}/></Link>
+        </div>
+        {featured.length ? <div className="property-grid">{featured.map((property) => <PropertyCard key={property.id} property={property}/>)}</div> : <div className="empty-state">Estamos preparando nuevas publicaciones. <Link href="/contacto">Consultanos</Link>.</div>}
+      </section>
 
-              <div className="search-fields">
-                <label>
-                  Operación
-                  <select name="operacion" defaultValue="venta">
-                    <option value="venta">Comprar</option>
-                    <option value="alquiler">Alquilar</option>
-                  </select>
-                </label>
+      <section className="category-band">
+        <div className="container">
+          <div className="section-heading"><div><span className="eyebrow">EXPLORÁ POR TIPO</span><h2>Encontrá lo que necesitás<span className="heading-period">.</span></h2></div><p>Distintas posibilidades, un mismo acompañamiento.</p></div>
+          <div className="category-grid">{categories.map(({title,detail,icon:Icon,type}, index) => <Link className="category-tile" href={`/propiedades?tipo=${encodeURIComponent(type)}`} key={title}><span className="category-count">0{index+1}</span><Icon size={27} strokeWidth={1.45}/><strong>{title}</strong><span>{detail}</span><ArrowUpRight className="category-arrow" size={19}/></Link>)}</div>
+        </div>
+      </section>
 
-                <label>
-                  Tipo de propiedad
-                  <select name="tipo" defaultValue="">
-                    <option value="">Todos los tipos</option>
-                    <option value="casa">Casas</option>
-                    <option value="departamento">Departamentos</option>
-                    <option value="terreno">Terrenos</option>
-                    <option value="local">Locales</option>
-                  </select>
-                </label>
+      <section className="section container about-home">
+        <div className="about-visual-placeholder"><span>RUIZ BIENES RAÍCES</span><strong>ESPACIO PARA FOTOGRAFÍA INSTITUCIONAL</strong><small>Rosario · Santa Fe</small></div>
+        <div className="about-copy"><span className="eyebrow">CONOCÉ RUIZ</span><h2>Las decisiones importantes merecen buenos aliados<span className="heading-period">.</span></h2><p>Entendemos que detrás de cada operación inmobiliaria hay un proyecto, una inversión y una historia. Por eso trabajamos con atención personalizada, compromiso y conocimiento del mercado.</p><p>Somos una inmobiliaria con foco en Rosario y localidades de la región, con servicios de compraventa, tasaciones y asesoramiento.</p><Link className="text-link" href="/nosotros">Conocé más sobre nosotros <ArrowRight size={17}/></Link></div>
+      </section>
 
-                <label>
-                  Ubicación
-                  <select name="ubicacion" defaultValue="">
-                    <option value="">Todas las localidades</option>
-                    <option value="rosario">Rosario</option>
-                    <option value="funes">Funes</option>
-                    <option value="roldan">Roldán</option>
-                    <option value="alvear">Alvear</option>
-                  </select>
-                </label>
+      <section className="services-band"><div className="container"><div className="section-heading"><div><span className="eyebrow eyebrow-light">QUÉ HACEMOS</span><h2>Un equipo para acompañar<br/>cada decisión.</h2></div><Link className="arrow-link arrow-link-light" href="/servicios">Todos los servicios <ArrowUpRight size={18}/></Link></div><div className="service-grid">{services.map(({title,description,icon:Icon},i)=><article className="service-item" key={title}><span>0{i+1}</span><Icon size={25} strokeWidth={1.4}/><h3>{title}</h3><p>{description}</p></article>)}</div></div></section>
 
-                <button type="submit" className="search-button">
-                  <Search size={18} />
-                  Buscar
-                </button>
-              </div>
-            </form>
-          </div>
-        </section>
-
-        {/* FEATURED PROPERTIES */}
-        <section className="section properties-section">
-          <div className="container">
-            <div className="section-heading">
-              <div>
-                <span className="section-label">OPORTUNIDADES</span>
-                <h2 className="section-title">
-                  Propiedades destacadas
-                </h2>
-                <p className="section-description">
-                  Explorá nuestra selección de propiedades en Rosario
-                  y alrededores.
-                </p>
-              </div>
-
-              <Link href="/propiedades" className="text-link">
-                Ver todas las propiedades
-                <ArrowUpRight size={17} />
-              </Link>
-            </div>
-
-            {featuredProperties.length > 0 ? (
-              <div className="properties-grid">
-                {featuredProperties.map((property) => {
-                  const image = property.images?.[0];
-
-                  return (
-                    <article className="property-card" key={property.id}>
-                      <Link
-                        href={`/propiedades/${property.slug}`}
-                        className="property-image"
-                        aria-label={`Ver ${property.title}`}
-                        style={
-                          image
-                            ? { backgroundImage: `url("${image}")` }
-                            : undefined
-                        }
-                      >
-                        <span className="property-operation">
-                          {property.operation}
-                        </span>
-
-                        {property.status !== "consultar" && (
-                          <span className="property-status">
-                            {property.status === "reservada"
-                              ? "Reservada"
-                              : "Vendida"}
-                          </span>
-                        )}
-
-                        <span className="property-image-arrow">
-                          <ArrowUpRight size={19} />
-                        </span>
-                      </Link>
-
-                      <div className="property-info">
-                        <span className="property-type">
-                          {property.type}
-                        </span>
-
-                        <h3>
-                          <Link href={`/propiedades/${property.slug}`}>
-                            {property.title}
-                          </Link>
-                        </h3>
-
-                        <p className="property-location">
-                          <MapPin size={15} />
-                          {property.location}
-                        </p>
-
-                        <div className="property-features">
-                          {property.bedrooms !== undefined && (
-                            <span>
-                              <BedDouble size={16} />
-                              {property.bedrooms} dorm.
-                            </span>
-                          )}
-
-                          {property.bathrooms !== undefined && (
-                            <span>
-                              <Bath size={16} />
-                              {property.bathrooms} baños
-                            </span>
-                          )}
-
-                          {property.area !== undefined && (
-                            <span>
-                              <Ruler size={16} />
-                              {property.area} m²
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="property-card-footer">
-                          <strong>
-                            {formatPrice(property.price, property.currency)}
-                          </strong>
-
-                          <Link
-                            href={`/propiedades/${property.slug}`}
-                            aria-label={`Ver detalles de ${property.title}`}
-                          >
-                            <ArrowRight size={18} />
-                          </Link>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            ) : (
-              <p className="empty-properties">
-                Próximamente vas a encontrar nuestras propiedades destacadas.
-              </p>
-            )}
-          </div>
-        </section>
-
-        {/* CATEGORIES */}
-        <section className="section categories-section">
-          <div className="container">
-            <div className="section-heading">
-              <div>
-                <span className="section-label">EXPLORÁ</span>
-                <h2 className="section-title">
-                  Encontrá tu próximo espacio.
-                </h2>
-              </div>
-            </div>
-
-            <div className="categories-grid">
-              {categories.map((category) => {
-                const Icon = category.icon;
-
-                return (
-                  <Link
-                    href="/propiedades"
-                    className="category-card"
-                    key={category.title}
-                  >
-                    <div className="category-icon">
-                      <Icon size={25} strokeWidth={1.6} />
-                    </div>
-
-                    <div>
-                      <h3>{category.title}</h3>
-                      <p>{category.description}</p>
-                    </div>
-
-                    <ArrowUpRight size={19} className="category-arrow" />
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* ABOUT */}
-        <section className="about-section">
-          <div className="container about-grid">
-            <div className="about-image">
-              <div className="about-image-label">
-                <span>RUIZ BIENES RAÍCES</span>
-                <strong>Tu próximo paso comienza acá.</strong>
-              </div>
-            </div>
-
-            <div className="about-content">
-              <span className="section-label">QUIÉNES SOMOS</span>
-
-              <h2 className="section-title">
-                Más que propiedades,
-                <br />
-                relaciones de confianza.
-              </h2>
-
-              <p>
-                En Ruiz Bienes Raíces entendemos que cada operación
-                inmobiliaria representa una decisión importante.
-              </p>
-
-              <p>
-                Por eso brindamos asesoramiento personalizado y te
-                acompañamos en cada etapa, con una mirada profesional
-                del mercado inmobiliario.
-              </p>
-
-              <Link href="/nosotros" className="primary-button">
-                Conocé más sobre nosotros
-                <ArrowRight size={18} />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* SERVICES */}
-        <section className="section services-section">
-          <div className="container">
-            <div className="section-heading">
-              <div>
-                <span className="section-label">NUESTROS SERVICIOS</span>
-                <h2 className="section-title">
-                  Te acompañamos en cada decisión.
-                </h2>
-              </div>
-
-              <Link href="/servicios" className="text-link">
-                Conocer servicios
-                <ArrowUpRight size={17} />
-              </Link>
-            </div>
-
-            <div className="services-grid">
-              {services.map((service) => {
-                const Icon = service.icon;
-
-                return (
-                  <article className="service-card" key={service.title}>
-                    <div className="service-icon">
-                      <Icon size={25} strokeWidth={1.6} />
-                    </div>
-
-                    <h3>{service.title}</h3>
-                    <p>{service.description}</p>
-
-                    <Link href="/servicios">
-                      Conocer más
-                      <ArrowRight size={16} />
-                    </Link>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="cta-section">
-          <div className="container cta-inner">
-            <div>
-              <span className="section-label">HABLEMOS</span>
-              <h2>
-                ¿Tenés un proyecto
-                <br />
-                inmobiliario?
-              </h2>
-              <p>
-                Estamos para ayudarte a dar el próximo paso.
-              </p>
-            </div>
-
-            <Link href="/contacto" className="cta-button">
-              Contactanos
-              <ArrowUpRight size={19} />
-            </Link>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
-    </>
-  );
+      <section className="owner-cta"><div className="container owner-cta-inner"><div><span className="eyebrow">¿TENÉS UNA PROPIEDAD?</span><h2>Tu propiedad merece<br/>una estrategia a su medida.</h2><p>Hablemos sobre una tasación, venta o alquiler.</p></div><Link className="button button-dark" href="/contacto?motivo=tasacion">Solicitar una tasación <ArrowUpRight size={18}/></Link></div></section>
+      <section className="trust-strip"><div className="container trust-items"><div><ShieldCheck size={21}/><span>Atención personalizada</span></div><div><MapPin size={21}/><span>Rosario y alrededores</span></div><div><Handshake size={21}/><span>Acompañamiento profesional</span></div></div></section>
+    </main>
+    <Footer/>
+  </>;
 }
