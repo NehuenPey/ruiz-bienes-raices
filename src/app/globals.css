@@ -1718,7 +1718,7 @@ img {
 }
 
 .about-visual-placeholder {
-  background-image: linear-gradient(0deg, rgba(23, 43, 69, .45), rgba(23, 43, 69, .08)), url("/images/branding/equipo.webp"), linear-gradient(145deg, #d6dcda, #aab7ba 55%, #60798a);
+  background-image: linear-gradient(0deg, rgba(23, 43, 69, .45), rgba(23, 43, 69, .08)), url("/images/branding/inmobiliaria.webp"), linear-gradient(145deg, #d6dcda, #aab7ba 55%, #60798a);
   background-position: center;
   background-size: cover
 }
