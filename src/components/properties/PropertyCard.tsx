@@ -43,9 +43,13 @@ export default function PropertyCard({ property }: { property: Property }) {
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeGallery();
-      if (event.key === "ArrowLeft" && hasMultipleImages) showPreviousImage();
-      if (event.key === "ArrowRight" && hasMultipleImages) showNextImage();
+      if (event.key === "Escape") setIsGalleryOpen(false);
+      if (event.key === "ArrowLeft" && hasMultipleImages) {
+        setActiveImage((current) => (current - 1 + images.length) % images.length);
+      }
+      if (event.key === "ArrowRight" && hasMultipleImages) {
+        setActiveImage((current) => (current + 1) % images.length);
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
