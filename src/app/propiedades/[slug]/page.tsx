@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Image from "next/image";
+
 import {
   ArrowLeft,
   BedDouble,
