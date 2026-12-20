@@ -325,7 +325,7 @@ img {
 
 .hero-copy h1 {
   max-width: 760px;
-  margin: 27px 0 20px;
+  margin: 20px 0 20px;
   color: #fff;
   font-size: clamp(44px, 6vw, 76px);
   font-weight: 600;
