@@ -31,7 +31,6 @@ export default function Home() {
       <section className="hero-home">
         <div className="hero-photo-placeholder" aria-label="Espacio reservado para fotografía principal">
           <div className="hero-photo-grain" />
-          <div className="hero-photo-caption"><span>ROSARIO · SANTA FE</span><span>ESPACIO PARA FOTOGRAFÍA PRINCIPAL</span></div>
         </div>
         <div className="container hero-copy">
           <span className="eyebrow"><i /> INMOBILIARIA · ROSARIO Y REGIÓN</span>
