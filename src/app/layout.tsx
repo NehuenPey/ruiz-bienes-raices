@@ -20,5 +20,17 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#172b45", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="es-AR"><body>{children}</body></html>;
+  return (
+    <html lang="es-AR">
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/images/hero/hero-principal.webp"
+          fetchPriority="high"
+        />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
 }
